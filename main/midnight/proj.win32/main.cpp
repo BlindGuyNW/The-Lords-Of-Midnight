@@ -33,6 +33,19 @@ int WINAPI _tWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPTSTR lpCmdL
     UNREFERENCED_PARAMETER(hPrevInstance);
     UNREFERENCED_PARAMETER(lpCmdLine);
 
+#if defined(_UNIT_TESTS_)
+    // When built with -DTESTS=ON, run the Catch2 suite headlessly instead of
+    // launching the game (mirrors proj.ios_mac/mac/main.cpp).
+    extern int tests_main(int argc, char* argv[]);
+    return tests_main(__argc, __argv);
+#endif
+
+#if defined(_SKELETON_)
+    // When built with -DSKELETON=ON, run the headless engine viability proof.
+    extern int skeleton_main();
+    return skeleton_main();
+#endif
+
     // create the application instance
 #ifdef USE_WIN32_CONSOLE
     AllocConsole();

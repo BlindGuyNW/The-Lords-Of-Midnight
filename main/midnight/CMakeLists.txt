@@ -177,6 +177,13 @@ else()
   add_compile_options("$<$<CONFIG:DEBUG>:-DMX_DEBUG>")
 endif()
 
+# Headless viability proof: routes the entry point to skeleton_main() and runs
+# the engine with no Director/GLView. Configure with -DSKELETON=ON.
+if(SKELETON)
+  add_compile_options(-D_SKELETON_)
+  list(APPEND GAME_SOURCE Source/skeleton_main.cpp)
+endif()
+
 add_compile_options("-D${APP_BUILD}")
 
 if(ANDROID)
